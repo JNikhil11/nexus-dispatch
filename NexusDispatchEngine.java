@@ -12,7 +12,7 @@ import com.sun.net.httpserver.HttpExchange;
 
 public class NexusDispatchEngine {
     // Keep your API key here!
-    private static final String API_KEY = "AIzaSyCLWX11O1wgVULLjnG3LX6v4hnuSQk8pVA"; 
+    private static final String API_KEY = "API KEY HERE"; 
     private static final String GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=" + API_KEY;
 
     public static void main(String[] args) throws Exception {
