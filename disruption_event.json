@@ -1,0 +1,130 @@
+{
+  "event_feed_timestamp": "2026-04-22T06:45:00+05:30",
+  "active_disruptions": [
+    {
+      "event_id": "EVT-2026-0422-001",
+      "event_type": "ROAD_OBSTRUCTION",
+      "severity": "HIGH",
+      "reported_at": "2026-04-22T05:50:00+05:30",
+      "source": "NHAI Traffic Control – Vijayawada Zone",
+      "title": "Accident on NH16 near Tenali Junction",
+      "description": "Multi-vehicle collision blocking 2 of 4 lanes. Emergency services on site. Clearance not expected before 08:30 IST.",
+      "affected_route": {
+        "highway": "NH16",
+        "from": "Vijayawada Bypass",
+        "to": "Guntur",
+        "lat_approx": 16.2437,
+        "lng_approx": 80.4583
+      },
+      "estimated_delay_minutes": 120,
+      "trucks_directly_impacted": ["TRK-101"],
+      "cascade_effects": [
+        {
+          "truck_id": "TRK-101",
+          "driver_id": "DRV-001",
+          "impact": "Stop 1 arrival at CUST-A (Sri Balaji Distributors) will slip from 08:30 to ~10:30. Driver Ravi Shankar has only 2.5 legal hours remaining — he will EXCEED his limit before reaching Stop 2 (Ongole). Stop 2 delivery will be missed today.",
+          "current_plan_accounts_for_this": false
+        }
+      ],
+      "recommended_action": "Re-route TRK-101 via Amaravati Road (adds 35 mins but avoids blockage). Reassign CUST-B (Ongole) delivery to TRK-505 which is idle at Vizag depot.",
+      "status": "UNACKNOWLEDGED"
+    },
+    {
+      "event_id": "EVT-2026-0422-002",
+      "event_type": "VEHICLE_BREAKDOWN",
+      "severity": "CRITICAL",
+      "reported_at": "2026-04-22T04:15:00+05:30",
+      "source": "Driver App – DRV-003 (Suresh Babu)",
+      "title": "TRK-303 Engine Failure – Nellore Lay-by",
+      "description": "Driver reported engine warning light and loss of power at 04:10 IST. Truck is stationary at Nellore Truck Lay-by. Cargo is temperature-sensitive pharmaceuticals. Roadside assistance ETA: 3 hours. Repair estimate unknown.",
+      "affected_route": {
+        "highway": "NH16",
+        "from": "Nellore",
+        "to": "Tirupati",
+        "lat_approx": 14.4426,
+        "lng_approx": 79.9865
+      },
+      "estimated_delay_minutes": 180,
+      "trucks_directly_impacted": ["TRK-303"],
+      "cargo_risk": {
+        "cargo_type": "Pharmaceuticals – Temperature Sensitive",
+        "risk_level": "CRITICAL",
+        "max_unrefrigerated_window_minutes": 240,
+        "time_since_breakdown_minutes": 155,
+        "time_remaining_before_spoilage_minutes": 85,
+        "spoilage_value_inr": 420000
+      },
+      "cascade_effects": [
+        {
+          "truck_id": "TRK-303",
+          "driver_id": "DRV-003",
+          "impact": "Delivery to Apollo Pharma Depot (Tirupati) at 10:00 will be missed. Driver already at zero legal hours — cannot legally drive even if truck is repaired. No relief driver assigned.",
+          "current_plan_accounts_for_this": false
+        }
+      ],
+      "recommended_action": "Dispatch nearest reefer-capable truck immediately. TRK-404 (Lakshmi Prasad) is 68 km away with 5.5 legal hours remaining — can recover cargo and deliver to Tirupati within the spoilage window if dispatched by 07:15.",
+      "status": "UNACKNOWLEDGED"
+    },
+    {
+      "event_id": "EVT-2026-0422-003",
+      "event_type": "CUSTOMER_DEMAND_CHANGE",
+      "severity": "MEDIUM",
+      "reported_at": "2026-04-22T06:30:00+05:30",
+      "source": "Customer Portal – CUST-B",
+      "title": "Meghana Cold Storage rescheduled delivery window",
+      "description": "Customer B (Meghana Cold Storage, Ongole) has moved their acceptance window from 14:00 to 17:00 IST due to dock maintenance. The 14:00 slot is now refused — trucks arriving before 17:00 will not be unloaded.",
+      "original_delivery_window": {
+        "start": "2026-04-22T13:30:00+05:30",
+        "end": "2026-04-22T14:30:00+05:30"
+      },
+      "new_delivery_window": {
+        "start": "2026-04-22T17:00:00+05:30",
+        "end": "2026-04-22T18:30:00+05:30"
+      },
+      "trucks_directly_impacted": ["TRK-101"],
+      "cascade_effects": [
+        {
+          "truck_id": "TRK-101",
+          "driver_id": "DRV-001",
+          "impact": "Even without the NH16 accident, TRK-101's driver Ravi Shankar cannot legally drive until 17:00 today (zero hours remaining by ~13:00). A 3-hour idle wait at Ongole would generate detention cost and block dock capacity. Combined with EVT-001, this delivery cannot be fulfilled by TRK-101 today under any scenario.",
+          "current_plan_accounts_for_this": false
+        }
+      ],
+      "estimated_detention_cost_inr_per_hour": 1500,
+      "recommended_action": "Since TRK-101 is ineligible (driver hours + road disruption), reassign CUST-B to TRK-505 (Venkata Rao – 9 hrs available, currently idle). Route TRK-505 Vizag → Ongole, ETA 16:20, within new window.",
+      "status": "UNACKNOWLEDGED"
+    },
+    {
+      "event_id": "EVT-2026-0422-004",
+      "event_type": "PLANNED_ROAD_WORKS",
+      "severity": "LOW",
+      "reported_at": "2026-04-21T18:00:00+05:30",
+      "source": "NHAI Advisory – Kurnool Division",
+      "title": "Road resurfacing on NH44 near Kurnool – Night window only",
+      "description": "Lane closures 22:00–05:00 IST on April 22–25. Heavy vehicles restricted to single lane during this window. Daytime movement unaffected. Relevant for any night dispatch routed through Kurnool.",
+      "affected_route": {
+        "highway": "NH44",
+        "from": "Kurnool",
+        "to": "Nandyal",
+        "lat_approx": 15.8281,
+        "lng_approx": 78.0373
+      },
+      "estimated_delay_minutes": 40,
+      "trucks_directly_impacted": [],
+      "cascade_effects": [],
+      "recommended_action": "Flag for any overnight dispatches planned for TRK-505 or future loads routed via NH44 in the next 3 days. Adjust departure times to clear Kurnool before 22:00.",
+      "status": "LOGGED_MONITORING"
+    }
+  ],
+  "disruption_summary": {
+    "total_active_events": 4,
+    "unacknowledged": 3,
+    "trucks_affected": ["TRK-101", "TRK-303"],
+    "deliveries_at_risk_today": 3,
+    "estimated_cargo_spoilage_risk_inr": 420000,
+    "estimated_detention_exposure_inr": 4500,
+    "idle_truck_available_for_reallocation": ["TRK-505"],
+    "system_response_mode": "MANUAL",
+    "_flag": "No automated re-routing or driver-hour validation has been triggered. All events require manual dispatcher intervention."
+  }
+}
